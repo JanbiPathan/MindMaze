@@ -1,0 +1,92 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 27 Nov 2025, 7:32:36 pm
+    Author     : janbi
+*/
+body {
+  background: #001f3f;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  text-align: center;
+}
+
+.wordsearch-container {
+  margin-top: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 60px);
+  gap: 8px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  background: #003b64;
+  border-radius: 10px;
+  color: #00eaff;
+  font-size: 24px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  background: #005a92;
+}
+
+.cell.selected {
+  background: #0086c7;
+}
+
+.cell.found {
+  background: #00eaff;
+  color: #002233;
+}
+
+.word-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.word-list li {
+  font-size: 22px;
+  margin: 5px;
+  font-weight: 600;
+}
+
+.word-list li.completed {
+  text-decoration: line-through;
+  color: #00eaff;
+}
+
+.score {
+  font-size: 26px;
+  margin-top: 15px;
+}
+
+.reset-btn {
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: #ffae00;
+  border: none;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.reset-btn:hover {
+  background: #ffc84b;
+}
+

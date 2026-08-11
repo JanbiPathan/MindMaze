@@ -1,0 +1,87 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 27 Nov 2025, 4:42:14 pm
+    Author     : janbi
+*/
+
+.ttt-container {
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 25px auto;
+  width: 350px;
+}
+
+.cell {
+  width: 110px;
+  height: 110px;
+  background:  rgba(0,0,0,0.35);;
+  border: 2px solid #007acc;
+  font-size: 45px;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 15px;
+  transition: 0.25s;
+}
+
+.cell:hover {
+  transform: scale(1.06);
+  background: rgba(0,200,255,0.15);
+}
+
+
+.win {
+   background: linear-gradient(180deg, rgba(0,200,255,0.25), rgba(0,50,70,0.25));
+  box-shadow: 0 0 15px #00c8ff;
+  color: white;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+.cell.x {
+  color: #00c8ff;   /* neon blue */
+}
+
+.cell.o {
+  color: #ff0077; /* neon pink */
+}
+#resetBtn {
+  background: linear-gradient(135deg, #00c8ff, #005f99);
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 14px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 0 6px 18px rgba(0, 200, 255, 0.35);
+  transition: all 0.25s ease-in-out;
+}
+#resetBtn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(0, 200, 255, 0.5);
+}
+#resetBtn:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 10px rgba(0, 200, 255, 0.2);
+}

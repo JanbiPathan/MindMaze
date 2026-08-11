@@ -1,0 +1,98 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 5 Dec 2025, 7:36:29 pm
+    Author     : janbi
+*/
+
+/* ------------------------------
+   Edit Form - MindMaze Admin
+   Works for Edit Game & Edit User
+--------------------------------*/
+
+.edit-container {
+    width: 60%;
+    margin: 40px auto;
+    background: #0c0c0c;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid cyan;
+    box-shadow: 0px 0px 12px rgba(0, 255, 255, 0.3);
+    color: white;
+}
+
+.edit-container h1,
+.edit-container h2 {
+    text-align: center;
+    color: cyan;
+    margin-bottom: 25px;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+.edit-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #00eaff;
+    font-weight: 500;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #111;
+    color: white;
+    font-size: 15px;
+}
+
+.edit-form textarea {
+    resize: vertical;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus,
+.edit-form select:focus {
+    border-color: cyan;
+    outline: none;
+    box-shadow: 0px 0px 6px cyan;
+}
+
+/* Update button */
+.update-btn {
+    width: 100%;
+    background: #00eaff;
+    color: black;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 25px;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.update-btn:hover {
+    background: #00c4d4;
+}
+
+/* Image preview */
+.edit-image-preview {
+    margin-top: 12px;
+    border-radius: 10px;
+    max-width: 180px;
+    border: 1px solid #00eaff;
+    box-shadow: 0px 0px 8px rgba(0,255,255,0.4);
+}
+
+/* For spacing under old image */
+.image-block {
+    margin-bottom: 20px;
+}

@@ -1,0 +1,185 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* General Layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BODY */
+body {
+  background: linear-gradient(180deg, #eaf0ff, #ffffff);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(90deg, #001f3f, #003366);
+  color: #ffd700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffd700;
+}
+
+/* MAIN */
+.game-wrapper {
+  text-align: center;
+  flex: 1;
+  padding: 40px 20px;
+}
+
+.title {
+  color: #003366;
+  font-size: 2em;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #555;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  color: #003366;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* GAME BOARD */
+.game-board {
+  display: grid;
+  justify-content: center;
+  gap: 15px;
+}
+
+.card {
+  width: 90px;
+  height: 90px;
+  background-color: #003366;
+  border-radius: 10px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.4s;
+  position: relative;
+}
+
+.card.flip {
+  transform: rotateY(180deg);
+}
+
+/* FACES */
+.card .front,
+.card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+}
+
+.card .front {
+  background: #fff;
+  color: #003366;
+  font-size: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: rotateY(180deg);
+}
+
+.card .back {
+  background: #0055aa;
+}
+
+/* BUTTONS */
+.controls {
+  margin-top: 20px;
+}
+
+.btn {
+  background: #003366;
+  color: #ffd700;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  margin: 0 5px;
+}
+
+.btn:hover {
+  background: #0055aa;
+}
+
+/* FOOTER */
+.footer {
+  background: #003366;
+  color: #ffd700;
+  text-align: center;
+  padding: 15px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  color: #003366;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  width: 320px;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+.modal-buttons {
+  margin-top: 15px;
+}
+
+.modal-buttons .btn {
+  margin-top: 10px;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMaze | Memory Flip</title>
+  <link rel="stylesheet" href="css/memory3.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">🧠 MindMaze</div>
+    <nav>
+      <a href="index.jsp">Home</a>
+    </nav>
+  </header>
+
+  <!-- MAIN GAME -->
+  <main class="game-wrapper">
+    <h1 class="title">Memory Flip Challenge</h1>
+    <p class="subtitle">Match all the fruit pairs to win the level 🍎🍇🍉</p>
+
+    <div class="stats">
+      <p>Level: <span id="level">1</span></p>
+      <p>Score: <span id="score">0</span></p>
+      <p>Flips: <span id="flips">0</span></p>
+    </div>
+
+    <div id="game-board" class="game-board"></div>
+
+    <div class="controls">
+      <button id="prevLevel" class="btn">⬅️ Previous</button>
+      <button id="restart" class="btn">🔄 Restart</button>
+      <button id="nextLevel" class="btn">➡️ Next</button>
+    </div>
+  </main>
+
+  <!-- LEVEL COMPLETE MODAL -->
+  <div id="levelCompleteModal" class="modal">
+    <div class="modal-content">
+      <h2>🎉 Level Complete!</h2>
+      <p id="levelSummary"></p>
+      <div class="modal-buttons">
+        <button id="prevBtn" class="btn">⬅️ Previous Level</button>
+        <button id="nextBtn" class="btn">➡️ Next Level</button>
+        <button id="closeBtn" class="btn">🏠 Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 MindMaze | Challenge Your Memory</p>
+  </footer>
+
+  <script src="js/memory3.js"></script>
+</body>
+</html>

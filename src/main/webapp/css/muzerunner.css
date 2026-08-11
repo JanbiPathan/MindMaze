@@ -1,0 +1,83 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 28 Nov 2025, 6:48:42 pm
+    Author     : janbi
+*/
+
+/* muzerunner.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --bg1: #06345a;
+  --bg2: #003a6b;
+  --accent: #00c8ff;
+  --gold: #ffc600;
+  --panel: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  color:#eef7ff;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  min-height:100vh;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 30px;
+  background: linear-gradient(90deg,#001f3f,#003366);
+  box-shadow:0 6px 18px rgba(0,0,0,0.35);
+}
+.logo{font-size:20px;font-weight:700;color:#ffe36b}
+.nav-links a{color:#dbefff;text-decoration:none;padding:6px 10px;border-radius:6px}
+.nav-links a:hover{background:rgba(255,255,255,0.04)}
+
+/* panel */
+.runner-wrap{display:flex;justify-content:center;padding:36px 16px 80px}
+.runner-panel{width:100%;max-width:1040px;text-align:center;padding:22px;border-radius:12px;}
+
+/* title */
+.runner-title{
+  font-size:30px;margin:10px 0 18px;color:#fff;
+  display:inline-block;padding:8px 14px;border-radius:12px;
+}
+
+/* game area */
+.game-area{display:inline-block;background:rgba(255,255,255,0.02);padding:18px;border-radius:14px}
+canvas{display:block;background:transparent;border-radius:8px;box-shadow: 0 12px 30px rgba(0,0,0,0.5)}
+
+/* hud */
+.hud{display:flex;justify-content:space-between;gap:16px;margin:12px 0 6px;color:#cfefff;font-weight:600}
+.hud div{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.02)}
+
+/* controls */
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
+.btn{background:#ffc600;color:#052033;border:none;padding:10px 18px;border-radius:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,0.2)}
+.btn:hover{transform:translateY(-2px)}
+.hint{color:rgba(255,255,255,0.8);font-size:14px}
+
+/* description */
+.desc{color:rgba(255,255,255,0.8);margin-top:12px}
+
+/* responsive */
+@media (max-width:720px){
+  canvas{width:320px;height:130px}
+  .runner-panel{padding:12px}
+}
+.jump {
+  animation: jump 1.5s ease;
+}
+
+@keyframes jump {
+  0% { bottom: 20px; }
+  50% { bottom: 140px; }  /* increased jump height */
+  100% { bottom: 20px; }
+}

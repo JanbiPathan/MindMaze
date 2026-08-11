@@ -1,0 +1,265 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+  
+}
+
+/* HEADER BAR */
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #001f3f, #003366);
+    padding: 18px 35px;
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* NAV BUTTONS */
+.nav-links a {
+    margin-right: 25px;
+    text-decoration: none;
+    font-size: 18px;
+    color: #d9e8ff;
+    padding: 8px 18px;
+    border-radius: 25px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    background: white;
+    color: #004aad;
+}
+/* Category Buttons */
+.categories button {
+    margin: 0 8px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #14b8ff;
+    color: #002b49;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.categories button:hover {
+    background: white;
+    color: #053b74;
+}
+
+/* Divided Section Backgrounds */
+.section {
+    padding: 15px 25px;
+}
+
+.section.logic {
+    background: linear-gradient(to right,#006699, #e6f7ff); /* light blue-white */
+}
+
+.section.puzzle {
+    background: linear-gradient(to right, #e6f7ff, #006699); /* almost white */
+}
+
+.section.memory {
+    background: linear-gradient(to right, #006699, #e6f7ff);
+}
+
+.section.strategy {
+    background: linear-gradient(to right, #e6f7ff, #006699);
+}
+
+
+
+
+/* Section Title */
+.section-label {
+    font-size: 26px;
+    margin-bottom: 18px;
+    text-align:center;
+    color:goldenrod;
+}
+
+/* Slider (Cards Container) */
+.game-slider {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.game-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* Game Cards */
+.game-card {
+    min-width: 280px;
+    min-height: 350px;
+background: rgba(0, 102, 170, 0.90);
+    border-radius: 18px;
+    backdrop-filter: blur(5px);
+    padding: 14px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.game-card img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.game-card span {
+    display: block;
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.game-card:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 20px #00c8ff;
+}
+/* COMING SOON card */
+.game-card.coming-soon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 280px;
+    min-height: 350px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 2px dashed #00c8ff;
+    color: #00eaff;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    animation: pulse 1.8s infinite ease-in-out;
+    
+}
+
+/* Text inside card */
+.coming-text {
+    z-index: 5;
+    text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff;
+}
+
+/* Glowing animated background */
+.game-card.coming-soon::before {
+    content: "";
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.25), transparent);
+    
+    top: -20%;
+    left: -60%;
+    transform: rotate(25deg);
+    animation: shine 3s infinite;
+}
+
+/* Shine movement */
+@keyframes shine {
+    0% { left: -60%; }
+    100% { left: 120%; }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* LOCKED GAME CARD */
+.game-card.locked {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 280px;
+    min-height: 350px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    backdrop-filter: blur(6px);
+    border: 2px solid rgba(0, 200, 255, 0.3);
+
+    color: #00eaff;
+    text-align: center;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* LOCK ICON animation */
+.lock-icon {
+    font-size: 65px;
+    animation: bounce 1.4s infinite;
+    text-shadow: 0 0 10px #00eaff;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.locked-text {
+    margin-top: 12px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #00eaff;
+}
+
+.unlock-info {
+    margin-top: 6px;
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* Glowing animated border */
+.game-card.locked::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    background: linear-gradient(90deg, #00eaff, #004d80, #00eaff) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+
+    animation: glow 4s linear infinite;
+}
+
+@keyframes glow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hover effect */
+.game-card.locked:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #00eaff;
+}
+
