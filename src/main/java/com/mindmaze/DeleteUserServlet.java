@@ -1,15 +1,16 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
 package com.mindmaze;
 
 import com.mindmaze.util.DBConnection;
+import com.mindmaze.util.SecurityUtil;
 import java.io.IOException;
-import java.sql.*;
-import javax.servlet.*;
-import javax.servlet.http.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 @WebServlet("/deleteUser")
 public class DeleteUserServlet extends HttpServlet {
@@ -17,18 +18,33 @@ public class DeleteUserServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        response.sendRedirect("manageUser");
+    }
 
-        String id = request.getParameter("id");
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        if (!SecurityUtil.isValidCsrf(request)) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid CSRF token.");
+            return;
+        }
 
-        try (Connection con = DBConnection.getConnection()) {
+        Integer id = SecurityUtil.parseIntOrNull(request.getParameter("id"));
+        HttpSession session = request.getSession(false);
+        Object currentUserId = session != null ? session.getAttribute("userId") : null;
 
-            String sql = "DELETE FROM users WHERE id = ?";
-            PreparedStatement pst = con.prepareStatement(sql);
-            pst.setInt(1, Integer.parseInt(id));
-            pst.executeUpdate();
-
-        } catch (Exception e) {
-            e.printStackTrace();
+        if (id != null && !(currentUserId instanceof Integer && ((Integer) currentUserId).equals(id))) {
+            try (Connection con = DBConnection.getConnection()) {
+                if (con != null) {
+                    String sql = "DELETE FROM users WHERE id = ?";
+                    try (PreparedStatement pst = con.prepareStatement(sql)) {
+                        pst.setInt(1, id);
+                        pst.executeUpdate();
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
         response.sendRedirect("manageUser");

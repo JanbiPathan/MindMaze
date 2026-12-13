@@ -18,7 +18,7 @@
 <header class="header">
   <h1 class="logo">🎮 MindMaze Games Hub</h1>
   <nav class="nav-links">
-    <a href="game.jsp">Back to Games</a>
+    <a href="game">Back to Games</a>
   </nav>
 </header>
 
@@ -47,6 +47,7 @@
   <button id="resetBtn" class="btn">🔄 Restart Game</button>
 </main>
 
+<script src="js/game-score.js"></script>
 <script>
 (() => {
   const board = document.querySelectorAll('.cell');
@@ -99,6 +100,7 @@
       gameActive = false;
       currentPlayer === "X" ? scoreX++ : scoreO++;
       updateScore();
+      saveGameRecord({ game: "tic_tac_toe.jsp", score: currentPlayer === "X" ? scoreX : scoreO });
       return;
     }
 
@@ -124,7 +126,7 @@
     gameActive = true;
     board.forEach(c => {
       c.textContent = "";
-      c.classList.remove('win');
+      c.classList.remove('win', 'x', 'o');
     });
   });
 

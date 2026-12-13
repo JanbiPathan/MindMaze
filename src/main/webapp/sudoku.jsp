@@ -18,7 +18,7 @@
 <header class="header">
   <h1 class="logo">🎮 MindMaze Games Hub</h1>
   <nav class="nav-links">
-    <a href="game.jsp">Back to Games</a>
+    <a href="game">Back to Games</a>
   </nav>
 </header>
 
@@ -73,6 +73,7 @@
 </main>
 
 <!-- game logic -->
+<script src="js/game-score.js"></script>
 <script>
 (() => {
   const qs = s => document.querySelector(s);
@@ -105,11 +106,11 @@
     ],
     medium: [
       { p: '000260701680070090190004500820100040004602900050003028009300074040050036703018000',
-        s: '435269781682571493197834562826195347374682915951423628219346874548957136763718259' }
+        s: '435269781682571493197834562826195347374682915951743628519326874248957136763418259' }
     ],
     hard: [
       { p: '000000907000420180000705026100904000050000040000507009920108000034059000507000000',
-        s: '416582937573429186982715426168934752259671348734857619925148673834569271517263894' }
+        s: '462831957795426183381795426173984265659312748248567319926178534834259671517643892' }
     ]
   };
 
@@ -231,7 +232,44 @@
   function checkComplete(){
     if (userGrid.every((v,i)=>v===solution[i])){
       stopTimer();
-      alert('🎉 Completed! Score: '+computeScore());
+      const finalScore = computeScore();
+      const lvl = difficultySelect.value === 'hard' ? 3 : (difficultySelect.value === 'medium' ? 2 : 1);
+      saveGameRecord({ game: 'sudoku.jsp', level: lvl, score: finalScore });
+      alert('🎉 Completed! Score: ' + finalScore);
+    }
+  }
+
+  function saveGame(){
+    const payload = {
+      difficulty: difficultySelect.value,
+      puzzle,
+      solution,
+      userGrid,
+      timer,
+      moves
+    };
+    localStorage.setItem('mindmaze_sudoku_save', JSON.stringify(payload));
+    alert('Game saved!');
+  }
+
+  function loadGame(){
+    const raw = localStorage.getItem('mindmaze_sudoku_save');
+    if (!raw) return alert('No saved game found.');
+    try {
+      const saved = JSON.parse(raw);
+      difficultySelect.value = saved.difficulty || 'medium';
+      puzzle = saved.puzzle;
+      solution = saved.solution;
+      userGrid = saved.userGrid;
+      timer = saved.timer || 0;
+      moves = saved.moves || 0;
+      selectedCell = null;
+      updateMoves();
+      timerEl.textContent = formatTime(timer);
+      startTimer();
+      render();
+    } catch (e) {
+      alert('Saved game could not be loaded.');
     }
   }
 
@@ -267,10 +305,21 @@
     setCell(selectedCell, parseInt(e.target.textContent));
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (selectedCell == null) return;
+    if (e.key >= '1' && e.key <= '9') {
+      setCell(selectedCell, parseInt(e.key, 10));
+    } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+      setCell(selectedCell, 0);
+    }
+  });
+
   newBtn.addEventListener('click', ()=>generate(difficultySelect.value));
   hintBtn.addEventListener('click', giveHint);
   validateBtn.addEventListener('click', validate);
   solveBtn.addEventListener('click', showSolution);
+  saveBtn.addEventListener('click', saveGame);
+  loadBtn.addEventListener('click', loadGame);
 
   generate(difficultySelect.value);
 })();

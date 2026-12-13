@@ -1,10 +1,4 @@
-<%-- 
-    Document   : adminDashboard
-    Created on : 12 Nov 2025, 4:17:05 pm
-    Author     : janbi
---%>
-
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,8 +14,6 @@
 
     <%@ include file="adminSidebar.jsp" %>
 
-    </aside>
-
     <main class="main-content">
         <header>
             <h1>Admin Dashboard</h1>
@@ -29,26 +21,26 @@
         </header>
 
         <section class="cards">
-    <div class="card">
-        <h3>Total Users</h3>
-        <p><%= request.getAttribute("totalUsers") == null ? 0 : request.getAttribute("totalUsers") %></p>
-    </div>
+            <div class="card">
+                <h3>Total Users</h3>
+                <p><%= request.getAttribute("totalUsers") == null ? 0 : request.getAttribute("totalUsers") %></p>
+            </div>
 
-    <div class="card">
-        <h3>Games Uploaded</h3>
-        <p><%= request.getAttribute("totalGames") == null ? 0 : request.getAttribute("totalGames") %></p>    </div>
+            <div class="card">
+                <h3>Games Uploaded</h3>
+                <p><%= request.getAttribute("totalGames") == null ? 0 : request.getAttribute("totalGames") %></p>
+            </div>
 
-    <div class="card">
-        <h3>Active Players</h3>
-        <p><%= request.getAttribute("activePlayers") == null ? 0 : request.getAttribute("activePlayers") %></p>
-    </div>
+            <div class="card">
+                <h3>Active Players</h3>
+                <p><%= request.getAttribute("activePlayers") == null ? 0 : request.getAttribute("activePlayers") %></p>
+            </div>
 
-    <div class="card">
-        <h3>Reports</h3>
-        <p><%= request.getAttribute("totalReports") == null ? 0 : request.getAttribute("totalReports") %></p>
-    </div>
-</section>
-
+            <div class="card">
+                <h3>Reports</h3>
+                <p><%= request.getAttribute("totalReports") == null ? 0 : request.getAttribute("totalReports") %></p>
+            </div>
+        </section>
     </main>
 
 </body>

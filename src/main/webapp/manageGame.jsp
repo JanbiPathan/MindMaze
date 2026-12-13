@@ -1,11 +1,7 @@
-<%-- 
-    Document   : manageGame
-    Created on : 16 Nov 2025, 9:40:54?am
-    Author     : janbi
---%>
-
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="com.mindmaze.GameModel" %>
+<%@ page import="com.mindmaze.util.SecurityUtil" %>
 
 <!DOCTYPE html>
 <html>
@@ -21,7 +17,7 @@
 <div class="main-content">
     <h1>Manage Games</h1>
     <p>View, edit or delete game entries</p>
-<a href="addGame" class="btn-add-game">? Add New Game</a>
+    <a href="addGame" class="btn-add-game">+ Add New Game</a>
 
     <table class="neon-table">
         <thead>
@@ -35,10 +31,11 @@
         </thead>
 
         <tbody>
-        <%
+<%
     List<GameModel> games = (List<GameModel>) request.getAttribute("games");
-    int serial = 1;   // <-- this was missing!
-    
+    String csrf = SecurityUtil.escapeHtml(SecurityUtil.getOrCreateCsrfToken(session));
+    int serial = 1;
+
     if (games == null || games.isEmpty()) {
 %>
         <tr>
@@ -51,21 +48,23 @@
         for (GameModel g : games) {
 %>
             <tr>
-                <td><%= serial++ %></td>     <!-- This now works perfectly -->
-                <td><%= g.getName() %></td>
-                <td><%= g.getDescription() %></td>
-                <td><%= g.getFilePath() %></td>
-
+                <td><%= serial++ %></td>
+                <td><%= SecurityUtil.escapeHtml(g.getName()) %></td>
+                <td><%= SecurityUtil.escapeHtml(g.getDescription()) %></td>
+                <td><%= SecurityUtil.escapeHtml(g.getFilePath()) %></td>
                 <td>
                     <a href="editGame?id=<%= g.getId() %>" class="edit-btn">Edit</a>
-                    <a href="deleteGame?id=<%= g.getId() %>" class="delete-btn">Delete</a>
+                    <form action="deleteGame" method="post" style="display:inline;" onsubmit="return confirm('Delete this game?');">
+                        <input type="hidden" name="id" value="<%= g.getId() %>">
+                        <input type="hidden" name="csrfToken" value="<%= csrf %>">
+                        <button type="submit" class="delete-btn" style="border:none; cursor:pointer;">Delete</button>
+                    </form>
                 </td>
             </tr>
 <%
         }
     }
 %>
-
         </tbody>
     </table>
 

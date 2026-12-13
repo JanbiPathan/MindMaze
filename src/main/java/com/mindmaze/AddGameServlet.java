@@ -1,15 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
 package com.mindmaze;
 
 import com.mindmaze.util.DBConnection;
-import java.io.File;
+import com.mindmaze.util.SecurityUtil;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
@@ -19,71 +14,72 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.Part;
 
 @WebServlet("/addGame")
-@MultipartConfig
+@MultipartConfig(maxFileSize = 5 * 1024 * 1024, maxRequestSize = 10 * 1024 * 1024)
 public class AddGameServlet extends HttpServlet {
-    
+
     @Override
-protected void doGet(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
-
-    request.getRequestDispatcher("AddGame.jsp").forward(request, response);
-}
-
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        request.getRequestDispatcher("addGame.jsp").forward(request, response);
+    }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        if (!SecurityUtil.isValidCsrf(request)) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid CSRF token.");
+            return;
+        }
 
-        // Form data
         String name = request.getParameter("name");
+        String slugInput = request.getParameter("slug");
         String description = request.getParameter("description");
         String filepath = request.getParameter("filepath");
         String category = request.getParameter("category");
 
-        // Generate slug automatically
-        String slug = name.toLowerCase().replace(" ", "-");
-
-        // Image upload handling
-        Part imagePart = request.getPart("image");
-        String fileName = imagePart.getSubmittedFileName();
-
-        // Folder where image will be saved (inside webapp/image/games/)
-        String uploadDirPath = request.getServletContext().getRealPath("") + "image/games/";
-        File uploadDir = new File(uploadDirPath);
-
-        if (!uploadDir.exists()) {
-            uploadDir.mkdirs();
+        if (name == null || name.trim().isEmpty()
+                || description == null || filepath == null || category == null) {
+            response.sendRedirect("addGame?error=invalid");
+            return;
         }
 
-        // Save image file
-        String filePath = uploadDirPath + fileName;
-        imagePart.write(filePath);
+        String slug = (slugInput != null && !slugInput.trim().isEmpty())
+                ? SecurityUtil.toSlug(slugInput)
+                : SecurityUtil.toSlug(name);
 
-        // DB image path (used in frontend)
-        String imageDBPath = "image/games" + fileName;
+        Part imagePart = request.getPart("image");
+        String uploadDirPath = request.getServletContext().getRealPath("") + "image/games/";
+        String imageDBPath;
+        try {
+            imageDBPath = SecurityUtil.saveImageUpload(imagePart, uploadDirPath);
+        } catch (IllegalArgumentException e) {
+            response.sendRedirect("addGame?error=filetype");
+            return;
+        }
+
+        if (imageDBPath == null) {
+            response.sendRedirect("addGame?error=noimage");
+            return;
+        }
 
         try (Connection con = DBConnection.getConnection()) {
-
-            String sql = "INSERT INTO games (name, slug, description, filepath, category, image) "
-                    + "VALUES (?, ?, ?, ?, ?, ?)";
-
-            PreparedStatement pst = con.prepareStatement(sql);
-            pst.setString(1, name);
-            pst.setString(2, slug);
-            pst.setString(3, description);
-            pst.setString(4, filepath);
-            pst.setString(5, category);
-            pst.setString(6, imageDBPath);
-
-            pst.executeUpdate();
-
-            System.out.println("✅ Game Added Successfully!");
-
+            if (con != null) {
+                String sql = "INSERT INTO games (name, slug, description, filepath, category, image) "
+                        + "VALUES (?, ?, ?, ?, ?, ?)";
+                try (PreparedStatement pst = con.prepareStatement(sql)) {
+                    pst.setString(1, name.trim());
+                    pst.setString(2, slug);
+                    pst.setString(3, description.trim());
+                    pst.setString(4, filepath.trim());
+                    pst.setString(5, category.trim());
+                    pst.setString(6, imageDBPath);
+                    pst.executeUpdate();
+                }
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        // Redirect to Manage Games Page
         response.sendRedirect("manageGame");
     }
 }

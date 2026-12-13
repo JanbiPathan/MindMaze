@@ -22,25 +22,23 @@ public class GameListServlet extends HttpServlet {
 
         List<GameModel> gameList = new ArrayList<>();
 
-        // try-with-resources (correct syntax)
         try (Connection con = DBConnection.getConnection()) {
-
-            String sql = "SELECT id, name, description, filepath, category, image FROM games";
-            PreparedStatement pst = con.prepareStatement(sql);
-            ResultSet rs = pst.executeQuery();
-
-            while (rs.next()) {
-                GameModel g = new GameModel();
-                g.setId(rs.getInt("id"));
-                g.setName(rs.getString("name"));
-                g.setDescription(rs.getString("description"));
-                // match your GameModel setter names:
-                g.setFilePath(rs.getString("filepath"));
-                g.setCategory(rs.getString("category"));
-                g.setImage(rs.getString("image"));
-                gameList.add(g);
+            if (con != null) {
+                String sql = "SELECT id, name, description, filepath, category, image FROM games ORDER BY id ASC";
+                try (PreparedStatement pst = con.prepareStatement(sql);
+                     ResultSet rs = pst.executeQuery()) {
+                    while (rs.next()) {
+                        GameModel g = new GameModel();
+                        g.setId(rs.getInt("id"));
+                        g.setName(rs.getString("name"));
+                        g.setDescription(rs.getString("description"));
+                        g.setFilePath(rs.getString("filepath"));
+                        g.setCategory(rs.getString("category"));
+                        g.setImage(rs.getString("image"));
+                        gameList.add(g);
+                    }
+                }
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }

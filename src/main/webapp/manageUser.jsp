@@ -1,11 +1,7 @@
-<%-- 
-    Document   : manageUser
-    Created on : 16 Nov 2025, 9:40:14?am
-    Author     : janbi
---%>
-
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="com.mindmaze.UserModel" %>
+<%@ page import="com.mindmaze.util.SecurityUtil" %>
 
 <!DOCTYPE html>
 <html>
@@ -32,10 +28,10 @@
             </tr>
         </thead>
 
-    
         <tbody>
 <%
     List<UserModel> users = (List<UserModel>) request.getAttribute("users");
+    String csrf = SecurityUtil.escapeHtml(SecurityUtil.getOrCreateCsrfToken(session));
     int serial = 1;
 
     if (users == null || users.isEmpty()) {
@@ -50,21 +46,23 @@
         for (UserModel u : users) {
 %>
         <tr>
-            <td><%= serial++ %></td>   <!-- SERIAL NUMBER instead of database ID -->
-            <td><%= u.getUsername() %></td>
-            <td><%= u.getEmail() %></td>
-
+            <td><%= serial++ %></td>
+            <td><%= SecurityUtil.escapeHtml(u.getUsername()) %></td>
+            <td><%= SecurityUtil.escapeHtml(u.getEmail()) %></td>
             <td>
                 <a href="editUser?id=<%= u.getId() %>" class="edit-btn">Edit</a>
-                <a href="deleteUser?id=<%= u.getId() %>" class="delete-btn">Delete</a>
+                <form action="deleteUser" method="post" style="display:inline;" onsubmit="return confirm('Delete this user?');">
+                    <input type="hidden" name="id" value="<%= u.getId() %>">
+                    <input type="hidden" name="csrfToken" value="<%= csrf %>">
+                    <button type="submit" class="delete-btn" style="border:none; cursor:pointer;">Delete</button>
+                </form>
             </td>
         </tr>
 <%
         }
     }
 %>
-</tbody>
-
+        </tbody>
     </table>
 
 </div>

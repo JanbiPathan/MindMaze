@@ -18,7 +18,7 @@
 <header class="header">
   <h1 class="logo">🎮 MindMaze Games Hub</h1>
   <nav class="nav-links">
-    <a href="game.jsp">Back to Games</a>
+    <a href="game">Back to Games</a>
   </nav>
 </header>
 
@@ -42,6 +42,7 @@
   </section>
 </main>
 
+<script src="js/game-score.js"></script>
 <script>
 (() => {
   const canvas = document.getElementById('gameCanvas');
@@ -155,7 +156,7 @@
 
     // spawn obstacles
     spawnTimer += dt;
-    if (spawnTimer > 2000 - Math.min(00, speed*140)) {
+    if (spawnTimer > 2000 - Math.min(1100, speed * 140)) {
       createObstacle();
       spawnTimer = 0;
     }
@@ -182,21 +183,22 @@
       if (rectsOverlap(a,b)) {
         // hit -> stop
         running = false;
-        // update high score
         if (score > best) {
           best = score;
           localStorage.setItem('muzerunner_best', best);
           bestEl.textContent = best;
         }
+        saveGameRecord({ game: 'mazerunner.jsp', score: Math.floor(score) });
       }
     });
 
     // collect orbs
-    orbs.forEach((ob, idx) => {
+    orbs = orbs.filter(ob => {
       if (rectsOverlap(player, ob)) {
         score += 10;
-        orbs.splice(idx,1);
+        return false;
       }
+      return true;
     });
 
     // increase difficulty over time
@@ -233,14 +235,13 @@
 
     // orbs
     orbs.forEach(o => {
-      // Player (round ball)
-ctx.beginPath();
-ctx.arc(player.x + player.width / 2, player.y + player.height / 2, player.width / 2, 0, Math.PI * 2);
-ctx.fillStyle = "red";
-ctx.fill();
+      ctx.beginPath();
+      ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 2, 0, Math.PI * 2);
+      ctx.fillStyle = o.color;
+      ctx.fill();
 
       // shine
-      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
       ctx.fillRect(o.x + 3, o.y + 3, 4, 4);
     });
 

@@ -1,12 +1,5 @@
-<%-- 
-    Document   : profile
-    Created on : 24 Aug 2025, 10:13:28?am
-    Author     : janbi
---%>
-
-<!-- profile.jsp -->
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="java.util.*, java.text.*" %>
+<%@ page import="java.util.*, com.mindmaze.util.SecurityUtil" %>
 <html>
 <head>
     <title>User Profile</title>
@@ -49,7 +42,7 @@
         tr:hover { background: rgba(255,255,255,0.05); }
         .back-btn {
             display: inline-block;
-            margin-top: 20px;
+            margin: 20px 8px 0;
             padding: 10px 20px;
             background: #00bcd4;
             color: white;
@@ -59,12 +52,18 @@
     </style>
 </head>
 <body>
+<%
+    String rawPic = (String) request.getAttribute("profilePic");
+    String picSrc = (rawPic != null && !rawPic.trim().isEmpty())
+            ? "uploads/" + SecurityUtil.escapeHtml(rawPic.trim())
+            : "image/backg.png";
+%>
     <div class="profile-container">
         <div class="profile-pic">
-            <img src="uploads/<%= request.getAttribute("profilePic") %>" alt="Profile Picture">
+            <img src="<%= picSrc %>" alt="Profile Picture">
         </div>
-        <h2><%= request.getAttribute("username") %></h2>
-        <p><%= request.getAttribute("email") %></p>
+        <h2><%= SecurityUtil.escapeHtml(request.getAttribute("username")) %></h2>
+        <p><%= SecurityUtil.escapeHtml(request.getAttribute("email")) %></p>
 
         <h3>🎮 Game Progress</h3>
         <table>
@@ -82,19 +81,21 @@
                     for (Map<String,Object> r : list) {
             %>
             <tr>
-                <td><%= r.get("game_name") %></td>
-                <td><%= r.get("level") %></td>
-                <td><%= r.get("correct_matches") %></td>
-                <td><%= r.get("flips") %></td>
-                <td><%= r.get("score") %></td>
-                <td><%= r.get("date_played") %></td>
+                <td><%= SecurityUtil.escapeHtml(r.get("game_name")) %></td>
+                <td><%= SecurityUtil.escapeHtml(r.get("level")) %></td>
+                <td><%= SecurityUtil.escapeHtml(r.get("correct_matches")) %></td>
+                <td><%= SecurityUtil.escapeHtml(r.get("flips")) %></td>
+                <td><%= SecurityUtil.escapeHtml(r.get("score")) %></td>
+                <td><%= SecurityUtil.escapeHtml(r.get("date_played")) %></td>
             </tr>
             <%  } } else { %>
             <tr><td colspan="6">No games played yet.</td></tr>
             <% } %>
         </table>
 
+        <a href="game" class="back-btn">Play Games</a>
         <a href="index.jsp" class="back-btn">← Back to Home</a>
+        <a href="logout" class="back-btn">Logout</a>
     </div>
 </body>
 </html>

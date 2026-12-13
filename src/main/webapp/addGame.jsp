@@ -1,10 +1,5 @@
-<%-- 
-    Document   : addGame
-    Created on : 5 Dec 2025
-    Author     : janbi
---%>
-
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.mindmaze.util.SecurityUtil" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,8 +65,7 @@
 
 <body>
 
-<!-- INCLUDE ADMIN SIDEBAR -->
-<jsp:include page="adminSidebar.jsp"></jsp:include>
+<%@ include file="adminSidebar.jsp" %>
 
 <div class="main-content">
     <h1 style="color:white;">Add New Game</h1>
@@ -79,8 +73,12 @@
     <div class="form-container">
         <h2>Upload Game</h2>
 
-        <!-- enctype required for image upload -->
+        <% if ("filetype".equals(request.getParameter("error"))) { %>
+            <p style="color:#ff5252; text-align:center;">Only PNG, JPG, GIF, or WEBP images are allowed.</p>
+        <% } %>
+
         <form action="addGame" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrfToken" value="<%= SecurityUtil.escapeHtml(SecurityUtil.getOrCreateCsrfToken(session)) %>">
 
             <div class="form-group">
                 <label>Game Name</label>
@@ -98,7 +96,7 @@
             </div>
 
             <div class="form-group">
-                <label>Game File Path (example: sudoku.png)</label>
+                <label>Game File Path (example: sudoku.jsp)</label>
                 <input type="text" name="filepath" required>
             </div>
 
@@ -126,8 +124,10 @@
 <script>
 function previewImage(event) {
     const preview = document.getElementById('img-preview');
-    preview.src = URL.createObjectURL(event.target.files[0]);
-    preview.style.display = "block";
+    if (event.target.files && event.target.files[0]) {
+        preview.src = URL.createObjectURL(event.target.files[0]);
+        preview.style.display = "block";
+    }
 }
 </script>
 

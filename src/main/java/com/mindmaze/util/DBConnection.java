@@ -10,43 +10,42 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/mindmaze";
-    private static final String USER = "janbi";
+    private static final String URL = envOrDefault("MINDMAZE_DB_URL", "jdbc:mysql://localhost:3306/mindmaze");
+    private static final String USER = envOrDefault("MINDMAZE_DB_USER", "janbi");
     private static final String PASSWORD = System.getenv("MINDMAZE_DB_PASSWORD");
-    private static Connection connection = null;
 
-    // Load MySQL driver and get connection
+    private static String envOrDefault(String key, String fallback) {
+        String val = System.getenv(key);
+        return (val != null && !val.trim().isEmpty()) ? val : fallback;
+    }
+
+    /**
+     * Opens and returns a fresh JDBC Connection per caller so try-with-resources does not
+     * close a connection shared by concurrent requests.
+     */
     public static Connection getConnection() {
         try {
-            if (connection == null || connection.isClosed()) {
-                Class.forName("com.mysql.cj.jdbc.Driver");
-                connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                System.out.println("✅ Database connected successfully!");
-            }
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            return DriverManager.getConnection(URL, USER, PASSWORD);
         } catch (ClassNotFoundException e) {
-            System.out.println("❌ MySQL JDBC Driver not found.");
+            System.err.println("MySQL JDBC Driver not found.");
             e.printStackTrace();
         } catch (SQLException e) {
-            System.out.println("❌ Database connection failed!");
+            System.err.println("Database connection failed.");
             e.printStackTrace();
         }
-        return connection;
+        return null;
     }
 
-    // Close connection
+    /** Kept for backward compatibility; callers should close their own Connection via try-with-resources. */
     public static void closeConnection() {
-        try {
-            if (connection != null && !connection.isClosed()) {
-                connection.close();
-                System.out.println("🔒 Database connection closed.");
-            }
+    }
+
+    public static void main(String[] args) {
+        try (Connection con = getConnection()) {
+            System.out.println(con != null ? "Database connected successfully!" : "Database connection failed!");
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
-
-public static void main(String[] args) {
-    getConnection();
-    closeConnection();
-}
 }

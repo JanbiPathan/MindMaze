@@ -1,24 +1,20 @@
-<%-- 
-    Document   : header
-    Created on : 24 Aug 2025, 9:38:34?am
-    Author     : janbi
---%>
-
 <link rel="stylesheet" type="text/css" href="css/HFstyle.css">
 <!-- HEADER -->
-    <header class="main-header">
-        <div class="container nav-container">
-            <div class="logo">
-                <img src="images/logo.png" alt="Logo">
-                <span>MindMaze</span>
-            </div>
-            <nav class="nav-links">
-                <a href="index.jsp" class="active">Home</a>
-                <a href="about.jsp">About</a>
-                <a href="blogs.jsp"></a>
-                <a href="gallery.jsp"></a>
-                <a href="contact.jsp"></a>
-                <a href="login.jsp" class="btn-login">Login</a>
-            </nav>
+<header class="main-header">
+    <div class="container nav-container">
+        <div class="logo">
+            <span>🧠 MindMaze</span>
         </div>
-    </header>
+        <nav class="nav-links">
+            <a href="index.jsp" class="active">Home</a>
+            <a href="game">Games</a>
+            <a href="index.jsp#about">About</a>
+            <% if (session.getAttribute("userId") != null) { %>
+                <a href="profile">Profile</a>
+                <a href="logout" class="btn-login">Logout</a>
+            <% } else { %>
+                <a href="login.jsp" class="btn-login">Login</a>
+            <% } %>
+        </nav>
+    </div>
+</header>

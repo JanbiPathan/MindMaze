@@ -23,7 +23,7 @@ function shuffle(array) {
 }
 
 function generateCards(level) {
-  let pairsCount = 4 + (level - 1) * 2; // Level 1=4, Level2=6, Level3=8...
+  let pairsCount = Math.min(fruits.length, 4 + (level - 1) * 2); // Level 1=4, Level2=6, Level3=8...
   let selected = shuffle([...fruits]).slice(0, pairsCount);
   let cardsArray = shuffle([...selected, ...selected]);
 
@@ -105,6 +105,15 @@ function resetBoard() {
 }
 
 function showLevelComplete() {
+  if (typeof saveGameRecord === "function") {
+    saveGameRecord({
+      game: "memory3.html",
+      level: level,
+      correctMatches: score,
+      flips: flips,
+      score: Math.max(10, score * 20 - flips)
+    });
+  }
   modal.style.display = "flex";
   levelSummary.innerHTML = `
     Level ${level} Complete!<br>

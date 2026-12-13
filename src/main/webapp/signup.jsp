@@ -1,9 +1,5 @@
-<%-- 
-    Document   : singnup
-    Created on : 19 Aug 2025, 9:53:25?pm
-    Author     : janbi
---%>
-
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.mindmaze.util.SecurityUtil" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,8 +11,8 @@
 
 <div class="auth-container">
     <div class="auth-box">
-        <h2>Create Account ?</h2>
-        <p class="subtitle">Join MindMaze & boost your brain skills</p>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join MindMaze &amp; boost your brain skills</p>
 
         <form method="post" action="signup">
             <label>Username</label>
@@ -34,7 +30,7 @@
         <p class="switch">Already have an account? <a href="login.jsp">Login</a></p>
 
         <% if (request.getAttribute("error") != null) { %>
-            <p class="error"><%= request.getAttribute("error") %></p>
+            <p class="error"><%= SecurityUtil.escapeHtml(request.getAttribute("error")) %></p>
         <% } %>
     </div>
 </div>

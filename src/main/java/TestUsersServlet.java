@@ -1,9 +1,12 @@
-
-
-import javax.servlet.*;
-import javax.servlet.http.*;
+import com.mindmaze.util.DBConnection;
 import java.io.IOException;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
 public class TestUsersServlet extends HttpServlet {
 
@@ -11,24 +14,23 @@ public class TestUsersServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        response.setContentType("text/plain");
+        response.setContentType("text/plain;charset=UTF-8");
 
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/MindMaze", "root", "root"); // use your password
+        try (Connection con = DBConnection.getConnection()) {
+            if (con == null) {
+                response.getWriter().println("Database connection failed.");
+                return;
+            }
 
-            PreparedStatement ps = con.prepareStatement("SELECT COUNT(*) FROM users");
-            ResultSet rs = ps.executeQuery();
-            rs.next();
-            int count = rs.getInt(1);
-
-            response.getWriter().println("DB Connected Successfully!");
-            response.getWriter().println("Total Users = " + count);
-
-            con.close();
+            try (PreparedStatement ps = con.prepareStatement("SELECT COUNT(*) FROM users");
+                 ResultSet rs = ps.executeQuery()) {
+                int count = rs.next() ? rs.getInt(1) : 0;
+                response.getWriter().println("DB Connected Successfully!");
+                response.getWriter().println("Total Users = " + count);
+            }
         } catch (Exception e) {
-            response.getWriter().println("Error: " + e.getMessage());
+            e.printStackTrace();
+            response.getWriter().println("Database query failed.");
         }
     }
 }

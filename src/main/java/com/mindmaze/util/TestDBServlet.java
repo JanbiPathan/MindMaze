@@ -1,11 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
 package com.mindmaze.util;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.Connection;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -22,18 +19,15 @@ public class TestDBServlet extends HttpServlet {
             out.println("<html><body>");
             out.println("<h2>Testing Database Connection...</h2>");
 
-            try {
-                Class.forName("com.mysql.cj.jdbc.Driver");
-                java.sql.Connection conn = com.mindmaze.util.DBConnection.getConnection();
-
+            try (Connection conn = DBConnection.getConnection()) {
                 if (conn != null && !conn.isClosed()) {
-                    out.println("<h3 style='color:green;'>✅ Database Connected Successfully!</h3>");
+                    out.println("<h3 style='color:green;'>Database Connected Successfully!</h3>");
                 } else {
-                    out.println("<h3 style='color:red;'>❌ Connection Failed!</h3>");
+                    out.println("<h3 style='color:red;'>Connection Failed!</h3>");
                 }
             } catch (Exception e) {
-                out.println("<h3 style='color:red;'>❌ Error: " + e.getMessage() + "</h3>");
-                e.printStackTrace(out);
+                e.printStackTrace();
+                out.println("<h3 style='color:red;'>Connection Error! Check server logs.</h3>");
             }
 
             out.println("</body></html>");
