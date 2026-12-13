@@ -82,8 +82,24 @@
     <url-pattern>/manageGame</url-pattern>
 </servlet-mapping>
 
+<servlet>
+    <servlet-name>AdminSettingsServlet</servlet-name>
+    <servlet-class>com.mindmaze.AdminSettingsServlet</servlet-class>
+</servlet>
 
+<servlet-mapping>
+    <servlet-name>AdminSettingsServlet</servlet-name>
+    <url-pattern>/adminSettings</url-pattern>
+</servlet-mapping>
 
+<servlet>
+    <servlet-name>SaveScoreServlet</servlet-name>
+    <servlet-class>com.mindmaze.SaveScoreServlet</servlet-class>
+</servlet>
 
+<servlet-mapping>
+    <servlet-name>SaveScoreServlet</servlet-name>
+    <url-pattern>/saveScore</url-pattern>
+</servlet-mapping>
 
 </web-app>
